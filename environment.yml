@@ -1,0 +1,26 @@
+name: ecoli-amr
+channels: [conda-forge, bioconda, defaults]
+dependencies:
+  - python=3.11
+  - numpy
+  - pandas
+  - scipy
+  - scikit-learn
+  - xgboost
+  - pyarrow
+  - pyyaml
+  - matplotlib
+  - seaborn
+  - pytest
+  - jupyterlab
+  # bioinformatics tools (used by scripts 03 and 04)
+  - mash
+  - mlst
+  - ncbi-amrfinderplus
+  - kmc
+  - panaroo
+  - prokka
+  - sra-tools
+  - ncbi-datasets-cli
+  - snippy
+  - pip

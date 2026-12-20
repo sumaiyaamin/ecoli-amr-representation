@@ -1,0 +1,31 @@
+seed: 42
+organism: "Escherichia coli"
+antibiotics:            # start with these; drop any with too few resistant isolates
+  - ciprofloxacin
+  - ceftriaxone
+  - ampicillin
+  - gentamicin
+  - trimethoprim-sulfamethoxazole
+  - tetracycline
+min_resistant: 50       # per antibiotic, per training set
+min_susceptible: 50
+breakpoints:
+  standard: CLSI
+  version: "TO_FILL"    # pick one version and use it for every cohort
+  intermediate: drop    # drop or merge into resistant, decide once, never per cohort
+feature_families: [genes, snps, kmers, pangenome]
+k: 31
+lineage:
+  group_by: sequence_type       # alternatives: phylogroup, mash_cluster
+  mash_cluster_distance: 0.01
+leakage:
+  near_identical_mash_distance: 0.001   # genomes closer than this must stay in one partition
+cv:
+  folds: 5
+  inner_folds: 3
+models: [logistic_l1, random_forest, xgboost]
+paths:
+  raw: data/raw
+  interim: data/interim
+  processed: data/processed
+  results: results
